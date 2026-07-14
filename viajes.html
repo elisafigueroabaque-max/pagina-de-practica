@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viajes | Destinos Turísticos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+        html{scroll-behavior:smooth}
+        header{background:#162b40;color:white;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-weight:bold;font-size:1.3rem}
+        nav a{color:white;margin-left:1.5rem;text-decoration:none}
+        nav a.activo{color:#ffd042}
+        nav a:hover{color:#ffd042}
+
+        .hero-video{height:90vh;position:relative;color:white;display:flex;align-items:center;justify-content:center;text-align:center}
+        .hero-video::before{content:'';position:absolute;inset:0;background:rgba(0,20,40,.6);z-index:1}
+        .hero-video{background:url('puerto-lopez.jpg') center/cover no-repeat}
+        .contenido{position:relative;z-index:2;padding:0 5%}
+        .contenido span{color:#4dd4c8;font-weight:600}
+        .contenido h1{font-size:3rem;margin:1rem 0}
+        .contenido p{max-width:700px;margin:0 auto 1.5rem}
+        .btn{background:#ff7a00;color:white;padding:.9rem 2rem;border-radius:6px;text-decoration:none;display:inline-block}
+        .btn:hover{background:#e06a00}
+
+        .informacion{padding:4rem 5%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:3rem;align-items:center}
+        .informacion h2{color:#162b40;margin-bottom:1rem;font-size:1.8rem}
+        .estadisticas{display:flex;justify-content:space-around;gap:1rem;text-align:center}
+        .dato{background:#f6f9fc;padding:1.5rem;border-radius:8px;flex:1}
+        .dato span{display:block;font-size:2.2rem;font-weight:bold;color:#ff7a00}
+        .dato p{color:#333}
+
+        .destinos{padding:4rem 5%;background:#f6f9fc}
+        .destinos h2{text-align:center;color:#162b40;margin-bottom:2.5rem;font-size:1.8rem}
+        .grid-destinos{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+        .tarjeta{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 8px #0002}
+        .tarjeta img{width:100%;height:180px;object-fit:cover}
+        .tarjeta h3{margin:1rem;color:#162b40;padding:0 1rem}
+        .tarjeta p{padding:0 1rem;color:#555;font-size:.95rem}
+        .precio{display:block;font-weight:bold;color:#ff7a00;margin:1rem;font-size:1.3rem;padding:0 1rem}
+        .tarjeta button{width:calc(100% - 2rem);margin:0 1rem 1.2rem;padding:.7rem;border:none;border-radius:5px;background:#162b40;color:white;cursor:pointer;font-size:1rem}
+        .tarjeta button:hover{background:#254668}
+
+        .servicios{padding:4rem 5%;max-width:1200px;margin:0 auto;text-align:center}
+        .servicios h2{color:#162b40;margin-bottom:2rem;font-size:1.8rem}
+        .grid-servicios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+        .servicio i{font-size:2.5rem;color:#ff7a00;margin-bottom:1rem}
+        .servicio h4{margin-bottom:.5rem;color:#162b40}
+
+        footer{background:#162b40;color:white;text-align:center;padding:2.5rem 5%}
+        .redes{margin:1rem 0;display:flex;justify-content:center;gap:1rem}
+        .redes a{color:white;font-size:1.4rem}
+        .redes a:hover{color:#ffd042}
+
+        @media(max-width:768px){
+            .informacion{grid-template-columns:1fr}
+            nav a{margin-left:.8rem}
+            .contenido h1{font-size:2rem}
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">Destinos Turísticos</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="viajes.html" class="activo">Viajes</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<section class="hero-video">
+    <div class="contenido">
+        <span>TURISMO ECUADOR</span>
+        <h1>Explora Manabí</h1>
+        <p>Descubre playas paradisíacas, gastronomía única, naturaleza aventurera y los paisajes más hermosos de Puerto López, Salango y Montañita.</p>
+        <a href="#destinos" class="btn">Descubrir destinos</a>
+    </div>
+</section>
+
+<section class="informacion">
+    <div class="texto">
+        <h2>¿Por qué visitar Manabí?</h2>
+        <p>Manabí es una de las provincias más visitadas del Ecuador. Cuenta con playas de arena blanca, gastronomía reconocida internacionalmente y una gran riqueza cultural. Vive una experiencia inolvidable recorriendo Puerto López, Isla Los Ahorcados, Los Frailes, Agua Blanca y Montañita.</p>
+    </div>
+    <div class="estadisticas">
+        <div class="dato"><span>120+</span><p>Playas</p></div>
+        <div class="dato"><span>35</span><p>Destinos</p></div>
+        <div class="dato"><span>100%</span><p>Naturaleza</p></div>
+    </div>
+</section>
+
+<section class="destinos" id="destinos">
+    <h2>Destinos Recomendados</h2>
+    <div class="grid-destinos">
+        <div class="tarjeta">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWq7rtG2Nv7D81JS3YcUUp8MHXZTlyJjCy4CIvnYuaXP3LW3cmcEfNEuA&s=10" alt="Isla Los Ahorcados">
+            <h3>Isla Los Ahorcados</h3>
+            <p>Recorrido en lancha, avistamiento de aves y paisajes impresionantes y aguas cristalinas.</p>
+            <span class="precio">$35</span>
+            <button onclick="isla los ahorcados 35">Reservar</button>
+        </div>
+        <div class="tarjeta">
+            <img src="https://images.trvl-media.com/place/6144041/5ea166e0-1427-4658-853b-998d110d2efe.jpg" alt="Puerto López">
+            <h3>Puerto López</h3>
+            <p>Conoce el famoso malecón y degusta la mejor gastronomía del litoral.</p>
+            <span class="precio">$25</span>
+            <button onclick="reservarDestino('Isla Los Ahorcados', 35)">Reservar</button>
+        </div>
+        <div class="tarjeta">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQurXSMEuZ8Js3ZbOLTG9_JbXEgfbiHwMVhox_pWEIFqP_iMky1n3mvw77u&s=10" alt="Montañita">
+            <h3>Montañita</h3>
+            <p>Surf, diversión, gastronomía y una de las playas más famosas del Ecuador.</p>
+            <span class="precio">$40</span>
+            <button>Reservar</button>
+        </div>
+        <div class="tarjeta">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW7IYmgmmHw7KY6NH8NmfIYV4gv3AUCve2ud5PIdOmgL3_U9zRzdLE5w-9&s=10" alt="Los Frailes">
+            <h3>Los Frailes</h3>
+            <p>Una de las playas más hermosas del país ubicada dentro del Parque Machalilla.</p>
+            <span class="precio">$20</span>
+            <button>Reservar</button>
+        </div>
+        <div class="tarjeta">
+            <img src="https://i.ytimg.com/vi/E6cnsUCgsnw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBq8hnKaEprOEjyyAY4htqD7vjK-g" alt="Parque Machalilla">
+            <h3>Parque Machalilla</h3>
+            <p>Naturaleza, senderos, miradores y una fauna extraordinaria.</p>
+            <span class="precio">$30</span>
+            <button>Reservar</button>
+        </div>
+        <div class="tarjeta">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3kJeAVM9yer3Li-atbfw_bb5OO4zOpqJ5misAaoGVZw&s=10" alt="Agua Blanca">
+            <h3>Agua Blanca</h3>
+            <p>Conoce la cultura manteña, piscinas de azufre y sus museos.</p>
+            <span class="precio">$18</span>
+            <button>Reservar</button>
+        </div>
+    </div>
+</section>
+
+<section class="servicios">
+    <h2>¿Qué ofrecemos?</h2>
+    <div class="grid-servicios">
+        <div class="servicio"><i class="fa-solid fa-plane"></i><h4>Viajes</h4><p>Paquetes turísticos nacionales</p></div>
+        <div class="servicio"><i class="fa-solid fa-hotel"></i><h4>Hospedaje</h4><p>Hoteles para todos los presupuestos</p></div>
+        <div class="servicio"><i class="fa-solid fa-utensils"></i><h4>Gastronomía</h4><p>Los mejores restaurantes locales</p></div>
+        <div class="servicio"><i class="fa-solid fa-camera"></i><h4>Tours</h4><p>Recorridos guiados para toda la familia</p></div>
+    </div>
+</section>
+
+<footer>
+    <h3>Destinos Turísticos Ecuador</h3>
+    <p>Descubre los lugares más hermosos de la costa ecuatoriana.</p>
+    <div class="redes">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+    <p style="margin-top:1rem">Somos tu mejor opción</p>
+</footer>
+</body>
+</html>

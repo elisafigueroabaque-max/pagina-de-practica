@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinos Turísticos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+        header{background:#162b40;color:white;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-weight:bold;font-size:1.3rem}
+        nav a{color:white;margin-left:1.5rem;text-decoration:none}
+        .slider{position:relative;height:85vh;overflow:hidden}
+        .slide{position:absolute;width:100%;height:100%;background:url('img/puerto-lopez.jpg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;padding:0 8%}
+        .ubicacion{color:#ffd042;font-weight:600;margin-bottom:.5rem}
+        .titulo{font-size:3rem;color:white;margin-bottom:1rem;line-height:1.2}
+        .descripcion{color:#f0f0f0;font-size:1.2rem;max-width:550px;margin-bottom:2rem}
+        .btn{background:#ff7a00;color:white;padding:.9rem 2rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+        .btn:hover{background:#e06a00}
+        .controles{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 2%;z-index:10}
+        .controles button{background:rgba(0,0,0,.5);color:white;border:none;font-size:1.8rem;padding:.7rem 1rem;border-radius:50%;cursor:pointer}
+        .miniaturas{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;gap:1rem}
+        .card{width:110px;height:75px;border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer;transition:.3s}
+        .card.active{border-color:#ff7a00}
+        .card img{width:100%;height:100%;object-fit:cover}
+       
+    
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">Destinos Turísticos</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="viajes.html">Viajes</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<section class="slider">
+    <div class="slide">
+        <span class="ubicacion">Puerto López</span>
+        <h1 class="titulo">Malecón <br> Julio Izurieta</h1>
+        <p class="descripcion">Explora el majestuoso malecón, y recórdelo con atardeceres inolvidables.</p>
+        <a href="viajes.html#destinos" class="btn">Descubrir destino</a>
+    </div>
+
+    <div class="controles">
+        <button id="anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <div class="miniaturas">
+        <div class="card active" onclick="cambiarSlide(0)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfH-juhc9C_KmMvZ0x7ye0MmPKIMfxXQbl0u-f5qXTDgCDXOOLqj-0zKw&s=10" alt="Salango"></div>
+        <div class="card" onclick="cambiarSlide(1)"><img src="https://hostalpuertolopez.com/wp-content/uploads/2024/10/puerto-lopez1.webp" alt="Puerto López"></div>
+        <div class="card" onclick="cambiarSlide(2)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXj4PN8W1gTwVoEOaSmEQTxcKrhFNrptVxqtDW_Lye4un3HzeU90Ohac0&s=10" alt="Montañita"></div>
+    </div>
+</section>
+
+<script>
+const fondos = [
+    "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfH-juhc9C_KmMvZ0x7ye0MmPKIMfxXQbl0u-f5qXTDgCDXOOLqj-0zKw&s=10')",
+    "url('https://hostalpuertolopez.com/wp-content/uploads/2024/10/puerto-lopez1.webp')",
+    "url('imhttps://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXj4PN8W1gTwVoEOaSmEQTxcKrhFNrptVxqtDW_Lye4un3HzeU90Ohac0&s=10')"
+];
+const textos = [
+    {ubic:"Salango", tit:"Playa Salango", desc:"Conoce su cultura y arrecifes únicos."},
+    {ubic:"Puerto López", tit:"Malecón Julio Izurieta", desc:"Explora el majestuoso malecón, y recórdelo con atardeceres inolvidables."},
+    {ubic:"Montañita", tit:"Playa Montañita", desc:"Disfruta del surf, fiesta y puestas de sol espectaculares."}
+];
+
+let indice = 0;
+const slide = document.querySelector('.slide');
+const tarjetas = document.querySelectorAll('.card');
+
+function mostrarSlide(i){
+    indice = i;
+    slide.style.backgroundImage = fondos[indice];
+    document.querySelector('.ubicacion').textContent = textos[indice].ubic;
+    document.querySelector('.titulo').innerHTML = textos[indice].tit.replace('<br>','<br>');
+    document.querySelector('.descripcion').textContent = textos[indice].desc;
+    tarjetas.forEach((t,n)=>t.classList.toggle('active',n===indice));
+}
+function cambiarSlide(i){
+    indice = (i + fondos.length) % fondos.length;
+    mostrarSlide(indice);
+}
+
+document.getElementById('anterior').addEventListener('click',()=>cambiarSlide(indice-1));
+document.getElementById('siguiente').addEventListener('click',()=>cambiarSlide(indice+1));
+
+let auto = setInterval(()=>cambiarSlide(indice+1), 3000);
+slide.addEventListener('mouseenter',()=>clearInterval(auto));
+slide.addEventListener('mouseleave',()=>auto=setInterval(()=>cambiarSlide(indice+1),3000));
+</script>
+</body>
+</html>

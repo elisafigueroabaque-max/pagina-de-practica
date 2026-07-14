@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Destinos Turísticos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+        header{background:#162b40;color:white;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-weight:bold;font-size:1.3rem}
+        nav a{color:white;margin-left:1.5rem;text-decoration:none}
+        nav a.activo{color:#ffd042}
+        nav a:hover{color:#ffd042}
+
+        .banner{background:linear-gradient(rgba(0,30,60,.6),rgba(0,30,60,.6)), url('puerto-lopez.jpg') center/cover;color:white;text-align:center;padding:5rem 5%}
+        .banner h1{font-size:2.5rem;margin-bottom:1rem}
+
+        .contacto{max-width:1200px;margin:3rem auto;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+        .datos h2, .formulario h2{color:#162b40;margin-bottom:1.2rem}
+        .datos p{margin-bottom:1.5rem;color:#444}
+        .datos ul{list-style:none}
+        .datos li{padding:.7rem 0;display:flex;align-items:center;gap:.7rem;color:#333}
+        .datos li i{color:#ff7a00;width:20px}
+
+        .formulario input, .formulario textarea{width:100%;padding:.9rem;margin-bottom:1rem;border:1px solid #ccc;border-radius:6px;font-size:1rem}
+        .formulario button{width:100%;padding:.9rem;border:none;border-radius:6px;background:#005fcc;color:white;font-size:1rem;cursor:pointer}
+        .formulario button:hover{background:#004ba0}
+
+        .redes{margin-top:1.5rem;display:flex;gap:1rem}
+        .redes a{color:#162b40;font-size:1.5rem}
+        .redes a:hover{color:#ff7a00}
+
+        .mapa{padding:0 5% 3rem}
+        iframe{border-radius:8px;display:block}
+
+        footer{background:#162b40;color:white;text-align:center;padding:2.5rem 5%}
+        footer .redes{justify-content:center}
+        footer .redes a{color:white}
+        footer .redes a:hover{color:#ffd042}
+
+        @media(max-width:768px){
+            .contacto{grid-template-columns:1fr}
+            nav a{margin-left:.8rem}
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">Destinos Turísticos</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="viajes.html">Viajes</a>
+        <a href="contacto.html" class="activo">Contacto</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h1>Contáctanos</h1>
+    <p>Estamos listos para ayudarte a organizar el viaje de tus sueños por Manabí.</p>
+</section>
+
+<section class="contacto">
+    <div class="datos">
+        <h2>Información de Contacto</h2>
+        <p>Si deseas reservar un tour o necesitas más información sobre nuestros destinos, comunícate con nosotros:</p>
+        <ul>
+            <li><i class="fa-solid fa-location-dot"></i>Puerto López - Manabí - Ecuador</li>
+            <li><i class="fa-solid fa-phone"></i>+593 99 123 4567</li>
+            <li><i class="fa-solid fa-envelope"></i>info@destinosturisticos.com</li>
+            <li><i class="fa-solid fa-clock"></i>Lunes a Domingo - 08h00 a 18h00</li>
+        </ul>
+        <div class="redes">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+
+    <form class="formulario">
+        <h2>Envíanos un mensaje</h2>
+        <input type="text" placeholder="Nombre completo" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <input type="text" placeholder="Asunto" required>
+        <textarea rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar Mensaje</button>
+    </form>
+</section>
+
+<section class="mapa">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127724.4741595!2d-80.87585065!3d-1.0697704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x902d557d004174e7%3A0x689c0f00a4a52c48!2sPuerto%20L%C3%B3pez%2C%20Ecuador!5e0!3m2!1ses!2sec!4v1710000000000!5m2!1ses!2sec" width="100%" height="350" allowfullscreen loading="lazy"></iframe>
+</section>
+
+<footer>
+    <h3>Destinos Turísticos Ecuador</h3>
+    <p>Viaja con nosotros y descubre los mejores destinos de la costa ecuatoriana.</p>
+    <div class="redes">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+    <p style="margin-top:1rem">Tu mejor opción</p>
+</footer>
+</body>
+</html>
